@@ -4,10 +4,57 @@ namespace App\Http\Controllers;
 
 class CongressController extends Controller {
     public function displayAll( $id ) {
-        $congid = intval( $id );
+        $cong_id = intval( $id );
 
-        $results = app( 'db' )->select( "SELECT * FROM section WHERE congid='{$congid}'" );
+        $section = app( 'db' )->select( "SELECT 
+                         chair_free, 
+                         chairlabel,
+                         discussant,
+                         roomrank,
+                         showbreakafter,
+                         breakname,
+                         breaktime,
+                         showdiscussionafter,
+                         discussionname,
+                         discussiontime,
+                         poster,
+                         sectgroup,
+                         track
+                         FROM section WHERE congid='{$cong_id}'" );
 
-        return response()->json( $results );
+        $abstract = app( 'db' )->select( "SELECT 
+                        abstractid,
+                        abstractnum,
+                        title,
+                        presenter,
+                        namehead,
+                        insthead,
+                        description,
+                        content,
+                        keyword,
+                        topicid,
+                        sectionid,
+                        rank,
+                        lectname,
+                        lectnumber,
+                        lecttime,
+                        discussiontime,
+                        uploadedfilename,
+                        track,
+                        forum,
+                        videoid
+                         FROM abstract WHERE congid='{$cong_id}'" );
+
+        $topic = app( 'db' )->select( "SELECT 
+                        topicid,
+                        topicname
+                         FROM topic WHERE congid='{$cong_id}'" );
+
+
+        return response()->json( [
+            'section'  => $section,
+            'abstract' => $abstract,
+            'topic'    => $topic
+        ] );
     }
 }
