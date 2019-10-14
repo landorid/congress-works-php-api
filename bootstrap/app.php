@@ -98,5 +98,6 @@ $app->router->group( [
 } );
 
 $app->configure('app');
+$app->configure('auth0');
 
 return $app;
