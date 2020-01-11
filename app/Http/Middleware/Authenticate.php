@@ -57,6 +57,7 @@ class Authenticate {
             //TODO: scope check
             return $next( $request );
         } catch ( ClientException $e ) {
+//            dd(config( 'auth0.audience' ));
             return response()->json( [ 'error' => $e->getResponse()->getReasonPhrase() ], $e->getCode() );
         } catch ( ApiException $e ) {
             return response()->json( [ 'error' => $e->getMessage()], $e->getCode() );
