@@ -7,19 +7,32 @@ class CongressController extends Controller {
         $cong_id = intval( $id );
 
         $section = app( 'db' )->select( "SELECT 
-                         chair_free, 
-                         chairlabel,
-                         discussant,
-                         roomrank,
-                         showbreakafter,
-                         breakname,
-                         breaktime,
-                         showdiscussionafter,
-                         discussionname,
-                         discussiontime,
-                         poster,
-                         sectgroup,
-                         track
+                            sectionid,
+                            name,
+                            name2,
+                            name3,
+                            description,
+                            downloadfile,
+                            link,
+                            logo,
+                            date,
+                            date_end,
+                            starttime,
+                            endtime,
+                            chair_free, 
+                            chairlabel,
+                            discussant,
+                            room,
+                            roomrank,
+                            showbreakafter,
+                            breakname,
+                            breaktime,
+                            showdiscussionafter,
+                            discussionname,
+                            discussiontime,
+                            poster,
+                            sectgroup,
+                            track
                          FROM section WHERE congid='{$cong_id}'" );
 
         $abstract = app( 'db' )->select( "SELECT 
@@ -42,6 +55,8 @@ class CongressController extends Controller {
                         uploadedfilename,
                         track,
                         forum,
+                        infobefore,
+                        infoafter,
                         videoid
                          FROM abstract WHERE congid='{$cong_id}'" );
 
