@@ -7,7 +7,8 @@ class CongressController extends Controller {
         $cong_id = intval( $id );
 
         $section = app( 'db' )->select( "SELECT 
-                            sectionid,
+														sectionid,
+                            congid, 
                             name,
                             name2,
                             name3,
@@ -32,12 +33,14 @@ class CongressController extends Controller {
                             discussiontime,
                             poster,
                             sectgroup,
-                            track
+                            track, 
+														shortname 
                          FROM section WHERE congid='{$cong_id}'" );
 
         $abstract = app( 'db' )->select( "SELECT 
-                        abstractid,
-                        abstractnum,
+												abstractid,
+                        congid, 
+												abstractnum,
                         title,
                         presenter,
                         namehead,
@@ -57,19 +60,32 @@ class CongressController extends Controller {
                         forum,
                         infobefore,
                         infoafter,
-                        videoid
-                         FROM abstract WHERE congid='{$cong_id}'" );
+                        videoid,
+                        adminstatus,
+                        authstatus
+                        FROM abstract WHERE congid='{$cong_id}' AND authstatus <> 'd' AND adminstatus != 'r' ");
 
         $topic = app( 'db' )->select( "SELECT 
-                        topicid,
+												topicid,
+                        congid, 
                         topicname
                          FROM topic WHERE congid='{$cong_id}'" );
 
+        $break = app( 'db' )->select( "SELECT 
+												slotid,
+                        congid, 
+                        from_date,
+                        from_time,
+                        end_date,
+                        end_time,
+                        name
+                        FROM slot WHERE congid='{$cong_id}' and type='break'" );
 
         return response()->json( [
             'section'  => $section,
             'abstract' => $abstract,
-            'topic'    => $topic
+            'topic'    => $topic,
+            'break'    => $break
         ] );
     }
 }
