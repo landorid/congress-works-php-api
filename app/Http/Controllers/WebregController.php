@@ -32,15 +32,46 @@ class WebregController extends Controller {
 												`checked-in`,
 												votes,
                         						app_favourites,
-												app_menus
+												app_menus,
+												orders
 												FROM participant 
 												LEFT JOIN congress USING(cong_id)   
-												WHERE regcode='{$regcode}' OR externalid='{$regcode}' 
-												AND regstatus IN('part','exh','staff', 'accomp')"
+												WHERE regcode=? OR externalid=? 
+												AND regstatus IN('part','exh','staff', 'accomp')",
+            [ $regcode, $regcode ]
         );
 
         return response()->json( [
             'participant' => $participant,
+        ] );
+    }
+
+    /**
+     * List the participants of a congress for segmentation (no names or contact data).
+     * $id is the programme congress id (congress.casm_id), not webreg's own cong_id.
+     */
+    public function ParticipantsByCongress( $id ) {
+        $casm_id = intval( $id );
+
+        // Congresses that aren't linked to the programme system all have casm_id 0.
+        if ( $casm_id <= 0 ) {
+            return response()->json( [ 'error' => 'Invalid congress id' ], 400 );
+        }
+
+        $participants = app( 'db' )->select(
+            "SELECT p.part_id,
+                    p.regstatus,
+                    p.badge_category,
+                    p.orders
+             FROM participant p
+             INNER JOIN congress c ON c.cong_id = p.cong_id
+             WHERE c.casm_id = ?
+               AND p.regstatus IN ('part','exh','staff','accomp')",
+            [ $casm_id ]
+        );
+
+        return response()->json( [
+            'participants' => $participants,
         ] );
     }
 
