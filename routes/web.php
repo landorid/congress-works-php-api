@@ -17,6 +17,7 @@ $router->get( '/', function () use ( $router ) {
 
 $router->group( [ 'prefix' => 'v1', 'middleware' => 'auth' ], function ( $app ) {
     $app->get( 'congress[/{id}]', 'CongressController@displayAll' );
+    $app->get( 'congress/{id}/participants', 'WebregController@ParticipantsByCongress' );
     $app->patch( 'rc/{regcode}/favourites', 'WebregController@UpdateFavourites' );
     $app->get( 'rc/{regcode}', 'WebregController@ParticipantByRegcode' );
 } );
